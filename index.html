@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App TV Digital</title>
+    <style>
+        :root {
+            --bg: #0b1020;
+            --card: #121732;
+            --text: #e6ecff;
+            --accent: #5b8cff;
+            --discount: #ff5a5f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        header {
+            background: #003366;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        nav li { margin: 0 15px; }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            background: #ff0000;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background: #cc0000; }
+
+        .section {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #ff0000;
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .benefit-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefit-cards .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .channels-section {
+            padding: 50px 20px;
+            background: var(--bg);
+        }
+
+        .channels-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .channels-header .logo {
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .channels-header .subtitle {
+            color: #a8b3cf;
+            font-size: 1.1rem;
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .channels-card {
+            background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)), var(--card);
+            border: 1px solid #20264a;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 24px rgba(0,0,0,.25);
+        }
+
+        .channels-card h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: var(--text);
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid #2a3468;
+            background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)), #1b2143;
+            color: #e6ecff;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .note {
+            margin-top: 30px;
+            color: #a8b3cf;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .installation-section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 40px 20px;
+            background: var(--bg);
+        }
+
+        .installation-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--accent);
+            text-align: center;
+        }
+
+        .installation-step {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #20264a;
+        }
+
+        .installation-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .installation-step ol {
+            padding-left: 20px;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .installation-step li { margin-bottom: 8px; }
+
+        .installation-tip {
+            color: #a8b3cf;
+            font-size: 14px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .pricing-section {
+            background: var(--bg);
+            padding: 50px 20px;
+        }
+
+        .pricing-wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-title {
+            color: var(--accent);
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .pricing-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid #20264a;
+            box-shadow: 0 10px 20px rgba(0,0,0,.3);
+            text-align: center;
+        }
+
+        .pricing-card h3 {
+            color: var(--text);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 15px 0;
+            color: var(--text);
+        }
+
+        .discount {
+            color: var(--discount);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-left: 6px;
+        }
+
+        .pay-methods {
+            font-size: 14px;
+            color: #a8b3cf;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+
+        .pricing-button {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 15px;
+            transition: 0.2s;
+        }
+
+        .pricing-button:hover { background: #3f9bff; }
+
+        .faq {
+            padding: 50px 20px;
+            text-align: center;
+            background: #f9f9f9;
+        }
+
+        .faq h2 {
+            color: #ff0000;
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .faq-item {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            text-align: left;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .faq-item h3 {
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #003366;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; }
+            nav ul { justify-content: center; margin-top: 15px; }
+            nav li { margin: 5px 10px; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div style="font-size:2rem;font-weight:900;">TV DIGITAL</div>
+    <nav>
+        <ul>
+            <li><a href="#benefits">Beneficios</a></li>
+            <li><a href="#channels">Canales</a></li>
+            <li><a href="#download">Instalación</a></li>
+            <li><a href="#pricing">Precios</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Disfruta de tus canales favoritos en cualquier dispositivo</h1>
+        <p>
+            App TV Digital es la forma más fácil y económica de disfrutar de tus canales
+            favoritos en cualquier dispositivo Android. Funciona con Smart TV, TV Box,
+            celulares y tablets, con tan solo 4 MB de internet. Disfrutá de televisión en vivo,
+            deportes, películas y series sin cortes.
+        </p>
+        <a href="https://wa.me/5493774444247?text=Hola,%20quiero%20solicitar%20una%20prueba%20gratis%20de%20App%20TV%20Digital." class="btn">
+            Solicitar Prueba Gratis
+        </a>
+    </div>
+</section>
+
+<section id="benefits" class="section">
+    <h2>Beneficios</h2>
+    <div class="benefit-cards">
+        <div class="card">
+            <h3>Compatible con Android</h3>
+            <p>Smart TV, TV Box, celulares, tablets.</p>
+        </div>
+        <div class="card">
+            <h3>Funciona con 4 MB de internet</h3>
+            <p>Disfruta sin interrupciones.</p>
+        </div>
+        <div class="card">
+            <h3>Más de 400 canales en vivo</h3>
+            <p>Variedad para todos los gustos.</p>
+        </div>
+        <div class="card">
+            <h3>Películas y series on demand</h3>
+            <p>Acceso a contenido exclusivo.</p>
+        </div>
+        <div class="card">
+            <h3>Pack Fútbol y canales deportivos</h3>
+            <p>Todo el deporte en un solo lugar.</p>
+        </div>
+    </div>
+</section>
+
+<section id="channels" class="channels-section">
+    <div class="channels-header">
+        <div class="logo">TV DIGITAL</div>
+        <div class="subtitle">Listado de canales por categoría</div>
+    </div>
+
+    <div class="channels-grid">
+        <article class="channels-card">
+            <h2><span>📰</span>Canales Argentinos de Noticias</h2>
+            <div class="chips">
+                <span class="chip">TN (Todo Noticias)</span>
+                <span class="chip">C5N</span>
+                <span class="chip">Crónica TV</span>
+                <span class="chip">A24</span>
+                <span class="chip">Canal 26</span>
+                <span class="chip">Televisión Pública</span>
+                <span class="chip">LN+</span>
+            </div>
+        </article>
+
+        <article class="channels-card">
+            <h2><span>⚽</span>Canales Deportivos</h2>
+            <div class="chips">
+                <span class="chip">ESPN</span>
+                <span class="chip">ESPN 2</span>
+                <span class="chip">ESPN 3</span>
+                <span class="chip">TyC Sports</span>
+                <span class="chip">TyC Sports 2</span>
+                <span class="chip">TNT Sports</span>
+                <span class="chip">Fox Sports</span>
+                <span class="chip">Fox Sports 2</span>
+                <span class="chip">Fox Sports 3</span>
+                <span class="chip">DIRECTV Sports</span>
+                <span class="chip">Claro Sports</span>
+            </div>
+        </article>
+
+        <article class="channels-card">
+            <h2><span>👶</span>Canales Infantiles</h2>
+            <div class="chips">
+                <span class="chip">Cartoon Network</span>
+                <span class="chip">Disney Channel</span>
+                <span class="chip">Disney Junior</span>
+                <span class="chip">Nickelodeon</span>
+                <span class="chip">Discovery Kids</span>
+                <span class="chip">Boomerang</span>
+                <span class="chip">Baby TV</span>
+                <span class="chip">Paka Paka</span>
+            </div>
+        </article>
+
+        <article class="channels-card">
+            <h2><span>🎬</span>Canales HBO</h2>
+            <div class="chips">
+                <span class="chip">HBO</span>
+                <span class="chip">HBO 2</span>
+                <span class="chip">HBO Plus</span>
+                <span class="chip">HBO Family</span>
+                <span class="chip">HBO Signature</span>
+            </div>
+        </article>
+
+        <article class="channels-card">
+            <h2><span>🌍</span>Canales Universal</h2>
+            <div class="chips">
+                <span class="chip">Universal TV</span>
+                <span class="chip">Studio Universal</span>
+                <span class="chip">Universal Cinema</span>
+            </div>
+        </article>
+
+        <article class="channels-card">
+            <h2><span>🍿</span>Canales de Cine</h2>
+            <div class="chips">
+                <span class="chip">Cinecanal</span>
+                <span class="chip">Space</span>
+                <span class="chip">FX</span>
+                <span class="chip">TNT</span>
+                <span class="chip">Paramount Channel</span>
+                <span class="chip">AMC</span>
+                <span class="chip">I-Sat</span>
+            </div>
+        </article>
+
+        <article class="channels-card">
+            <h2><span>📖</span>Novelas y Variedades</h2>
+            <div class="chips">
+                <span class="chip">TLNovelas</span>
+                <span class="chip">Pasiones</span>
+                <span class="chip">Canal de las Estrellas</span>
+                <span class="chip">RCN Novelas</span>
+                <span class="chip">Telemundo Internacional</span>
+            </div>
+        </article>
+
+        <article class="channels-card">
+            <h2><span>🎵</span>Canales de Música</h2>
+            <div class="chips">
+                <span class="chip">MTV</span>
+                <span class="chip">MTV Hits</span>
+                <span class="chip">HTV</span>
+                <span class="chip">Much Music</span>
+                <span class="chip">Quiero Música</span>
+            </div>
+        </article>
+
+        <article class="channels-card">
+            <h2><span>🌐</span>Canales Internacionales</h2>
+            <div class="chips">
+                <span class="chip">CNN en Español</span>
+                <span class="chip">BBC World News</span>
+                <span class="chip">DW</span>
+                <span class="chip">Antena 3 Internacional</span>
+                <span class="chip">TVE Internacional</span>
+                <span class="chip">France 24</span>
+            </div>
+        </article>
+
+        <article class="channels-card">
+            <h2><span>📻</span>Radio</h2>
+            <div class="chips">
+                <span class="chip">Los 40</span>
+                <span class="chip">La 100</span>
+                <span class="chip">Radio Disney</span>
+                <span class="chip">Aspen 102.3</span>
+                <span class="chip">Mega 98.3</span>
+            </div>
+        </article>
+
+        <article class="channels-card">
+            <h2><span>📺</span>Películas y Series</h2>
+            <div class="chips">
+                <span class="chip">Star Channel</span>
+                <span class="chip">AXN</span>
+                <span class="chip">Warner Channel</span>
+                <span class="chip">Sony Channel</span>
+                <span class="chip">AMC Series</span>
+                <span class="chip">Comedy Central</span>
+                <span class="chip">Discovery+</span>
+            </div>
+        </article>
+    </div>
+
+    <p class="note">
+        *Los nombres de canales son de referencia para maquetación. Ajustá la lista según tu disponibilidad real de contenidos.*
+    </p>
+</section>
+</div>
+
+        <p class="note">*Los nombres de canales son de referencia para maquetación. Ajustá la lista según tu disponibilidad real de contenidos.*</p>
+    </section>
+
+    <section id="download" class="installation-section">
+        <h2 class="installation-title">📋 Cómo instalar y probar App TV Digital</h2>
+
+        <div class="installation-step">
+            <h3>1️⃣ Instalación en Smart TV (Android TV)</h3>
+            <ol>
+                <li>Abrí <strong>Google Play Store</strong> en tu Smart TV.</li>
+                <li>Buscá y descargá la app <strong>"Downloader by AFTV News"</strong>.</li>
+                <li>Abrí la app <strong>Downloader</strong>.</li>
+                <li>En la barra de direcciones escribí: <strong>kutt.it/femon o código 8332301</strong></li>
+                <li>Presioná <strong>OK</strong> o <strong>Ir</strong> para iniciar la descarga.</li>
+                <li>Instalá la app de <strong>App TV Digital</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="installation-step">
+            <h3>2️⃣ Instalación en Celular o TV Box (Android)</h3>
+            <ol>
+                <li>Abrí el navegador <strong>Google Chrome</strong> en tu dispositivo.</li>
+                <li>En la barra de búsqueda escribí: <strong>kutt.it/femon</strong></li>
+                <li>El enlace te llevará directamente a la descarga del instalador.</li>
+                <li>Una vez descargado, abrí el archivo y presioná <strong>Instalar</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="installation-step">
+            <h3>3️⃣ Activación y Prueba Gratis</h3>
+            <ol>
+                <li>Al abrir la app por primera vez, te pedirá <strong>Usuario</strong> y <strong>Contraseña</strong>.</li>
+                <li>Hacé clic en el botón <strong>Solicitar Prueba Gratis</strong> o contactanos por WhatsApp.</li>
+                <li>Recibirás tus datos de acceso para probar el servicio por <strong>6 horas</strong>.</li>
+            </ol>
+        </div>
+
+        <p class="installation-tip">
+            💡 Consejos: Usá conexión estable de al menos 4 MB. En TV Box o celulares,
+            activá la opción de instalar apps de orígenes desconocidos si el sistema lo solicita.
+        </p>
+    </section>
+
+    <section id="pricing" class="pricing-section">
+        <div class="pricing-wrap">
+            <h2 class="pricing-title">Planes y Precios - App TV Digital</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>1 Mes</h3>
+                    <div class="price">$13.000</div>
+                    <div class="pay-methods">
+                        Medios de pago: Mercado Pago, Ualá, Transferencias bancarias,
+                        Rapipago, Pago Fácil
+                    </div>
+                    <a href="https://wa.me/5493774444247" class="pricing-button">Contratar Ahora</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>2 Meses</h3>
+                    <div class="price">$25.000 <span class="discount">ahorrás $1.000</span></div>
+                    <div class="pay-methods">
+                        Medios de pago: Mercado Pago, Ualá, Transferencias bancarias,
+                        Rapipago, Pago Fácil
+                    </div>
+                    <a href="https://wa.me/5493774444247" class="pricing-button">Contratar Ahora</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>3 Meses</h3>
+                    <div class="price">$36.000 <span class="discount">ahorrás $3.000</span></div>
+                    <div class="pay-methods">
+                        Medios de pago: Mercado Pago, Ualá, Transferencias bancarias,
+                        Rapipago, Pago Fácil
+                    </div>
+                    <a href="https://wa.me/5493774444247" class="pricing-button">Contratar Ahora</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>6 Meses</h3>
+                    <div class="price">$65.000 <span class="discount">ahorrás $13.000</span></div>
+                    <div class="pay-methods">
+                        Medios de pago: Mercado Pago, Ualá, Transferencias bancarias,
+                        Rapipago, Pago Fácil
+                    </div>
+                    <a href="https://wa.me/5493774444247" class="pricing-button">Contratar Ahora</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>12 Meses</h3>
+                    <div class="price">$110.000 <span class="discount">ahorrás $46.000</span></div>
+                    <div class="pay-methods">
+                        Medios de pago: Mercado Pago, Ualá, Transferencias bancarias,
+                        Rapipago, Pago Fácil
+                    </div>
+                    <a href="https://wa.me/5493774444247" class="pricing-button">Contratar Ahora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="faq" class="faq">
+        <h2>Preguntas Frecuentes</h2>
+
+        <div class="faq-item">
+            <h3>¿En qué dispositivos funciona?</h3>
+            <p>Funciona en Smart TV Android, TV Box, celulares y tablets Android.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>¿Necesito mucho internet?</h3>
+            <p>Con solo 4 MB de internet funciona correctamente.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>¿Cuántos canales incluye?</h3>
+            <p>Más de 400 canales en vivo y contenido on demand.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>¿Se puede usar fuera de Argentina?</h3>
+            <p>Principalmente diseñado para Argentina.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p style="font-size:1.5rem;font-weight:900;">TV DIGITAL</p>
+        <p>Servicio de streaming. Se requiere conexión a internet estable.</p>
+        <a href="https://wa.me/5493774444247" class="btn">Contacto por WhatsApp</a>
+    </footer>
+
+</body>
+</html>
